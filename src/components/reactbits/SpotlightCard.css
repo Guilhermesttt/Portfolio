@@ -1,0 +1,45 @@
+.reactbits-spotlight-card {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  --spotlight-color: rgba(201, 85, 45, .18);
+  --card-rotate-x: 0deg;
+  --card-rotate-y: 0deg;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  transform: perspective(1100px) rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y)) translateZ(0);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.reactbits-spotlight-card::after {
+  content: "";
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    460px circle at var(--spotlight-x) var(--spotlight-y),
+    var(--spotlight-color),
+    transparent 58%
+  );
+  position: absolute;
+  inset: 0;
+  transition: opacity .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+.reactbits-spotlight-card:hover::after,
+.reactbits-spotlight-card:focus-within::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .reactbits-spotlight-card {
+    transform: none;
+    will-change: auto;
+  }
+
+  .reactbits-spotlight-card::after {
+    display: none;
+  }
+}
